@@ -21,11 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function login(){
 
-    const username =
-    document.getElementById("username").value.trim();
-
-    const password =
-    document.getElementById("password").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
 
     if(username=="" || password==""){
 
@@ -36,29 +33,15 @@ async function login(){
 
     }
 
-    const body = {
-
-        action:"login",
-
-        username:username,
-
-        password:password
-
-    };
-
     try{
 
-        const res = await fetch(API_URL,{
+        const url =
+        API_URL +
+        "?action=login" +
+        "&username=" + encodeURIComponent(username) +
+        "&password=" + encodeURIComponent(password);
 
-            method:"POST",
-
-            headers:{
-                "Content-Type":"application/json"
-            },
-
-            body:JSON.stringify(body)
-
-        });
+        const res = await fetch(url);
 
         const hasil = await res.json();
 
@@ -66,7 +49,7 @@ async function login(){
 
             PETUGAS = hasil.nama;
 
-            alert("Selamat datang "+PETUGAS);
+            alert("Selamat datang " + PETUGAS);
 
         }else{
 
@@ -77,7 +60,7 @@ async function login(){
 
     }catch(err){
 
-        console.log(err);
+        console.error(err);
 
         document.getElementById("info").innerHTML =
         "Tidak dapat terhubung ke server.";
