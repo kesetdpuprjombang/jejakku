@@ -1,50 +1,86 @@
-// GANTI DENGAN URL WEB APP ANDA
-const API_URL = "https://script.google.com/macros/s/AKfycbysxCFK-hbrJIb2MU9lSXYHMYD4HboNY_TSlYQUOwgQMQsLPN-UNlRNmFQe_SPbFlAA/exec";
+/*************************************************
+ * JEJAKKU v1.0
+ *************************************************/
 
-document.getElementById("btnLogin").addEventListener("click", login);
+const API_URL =
+"https://script.google.com/macros/s/AKfycbysxCFK-hbrJIb2MU9lSXYHMYD4HboNY_TSlYQUOwgQMQsLPN-UNlRNmFQe_SPbFlAA/exec";
 
-async function login() {
+let PETUGAS = "";
 
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value.trim();
+/*************************************************
+ * LOGIN
+ *************************************************/
 
-    if (!username || !password) {
-        document.getElementById("info").innerHTML = "Username dan Password wajib diisi";
+document.addEventListener("DOMContentLoaded", () => {
+
+    document
+        .getElementById("btnLogin")
+        .addEventListener("click", login);
+
+});
+
+async function login(){
+
+    const username =
+    document.getElementById("username").value.trim();
+
+    const password =
+    document.getElementById("password").value.trim();
+
+    if(username=="" || password==""){
+
+        document.getElementById("info").innerHTML =
+        "Username dan Password wajib diisi.";
+
         return;
+
     }
 
-    try {
+    const body = {
 
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
+        action:"login",
+
+        username:username,
+
+        password:password
+
+    };
+
+    try{
+
+        const res = await fetch(API_URL,{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
             },
-            body: JSON.stringify({
-                action: "login",
-                username: username,
-                password: password
-            })
+
+            body:JSON.stringify(body)
+
         });
 
-        const hasil = await response.json();
+        const hasil = await res.json();
 
-        if (hasil.success) {
+        if(hasil.sukses){
 
-            localStorage.setItem("petugas", hasil.nama);
+            PETUGAS = hasil.nama;
 
-            alert("Login berhasil");
+            alert("Selamat datang "+PETUGAS);
 
-        } else {
+        }else{
 
-            document.getElementById("info").innerHTML = "Username atau Password salah";
+            document.getElementById("info").innerHTML =
+            "Username atau Password salah.";
 
         }
 
-    } catch (e) {
+    }catch(err){
 
-        console.error(e);
-        document.getElementById("info").innerHTML = "Tidak dapat terhubung ke server.";
+        console.log(err);
+
+        document.getElementById("info").innerHTML =
+        "Tidak dapat terhubung ke server.";
 
     }
 
