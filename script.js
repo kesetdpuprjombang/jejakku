@@ -3,7 +3,7 @@
  *************************************************/
 
 const API_URL =
-"https://script.google.com/macros/s/AKfycbysxCFK-hbrJIb2MU9lSXYHMYD4HboNY_TSlYQUOwgQMQsLPN-UNlRNmFQe_SPbFlAA/exec";
+"https://script.google.com/macros/s/AKfycbwgwpMgN69ZjjDRJTmAHh2-gSStoTH8xU6M7Qp00XUIkHA_rdQ8QEeF6DrfqzMPx5Kq/exec";
 
 let PETUGAS = "";
 
